@@ -1,8 +1,7 @@
 package main
 
 import (
-	"fmt"
-	re "using-go/replaceelementwithhighest"
+	mz "using-go/movezeros"
 )
 
 func main() {
@@ -57,6 +56,9 @@ func main() {
 	// fmt.Println(vma.ValidMountainArray([]int{0,3,2,1})) // true
 	// fmt.Println(vma.ValidMountainArray([]int{2,0,2})) // false
 	// fmt.Println(vma.ValidMountainArray([]int{0,1,2,1,2})) // false
-	fmt.Println(re.ReplaceElement([]int{17,18,5,4,6,1}))
+	// fmt.Println(re.ReplaceElement([]int{17,18,5,4,6,1}))
+	mz.MoveZeros([]int{0,1,0,3,12})
+	// mz.MoveZeros([]int{0})
+	// mz.MoveZeros([]int{0,0,1})
 }
 

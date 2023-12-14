@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1161607,
+    "asking_price": "2100000.00",
+    "box_condition": "SEMPURNA",
+    "US": "5.5W",
+    "size_id": 77
+  },
+  {
+    "id": 1269872,
+    "asking_price": "2300000.00",
+    "box_condition": "SEMPURNA",
+    "US": "5.5W",
+    "size_id": 77
+  },
+  {
+    "id": 1291163,
+    "asking_price": "1250000.00",
+    "box_condition": "NO_BOX",
+    "US": "6W",
+    "size_id": 78
+  },
+  {
+    "id": 1309282,
+    "asking_price": "1250000.00",
+    "box_condition": "NO_BOX",
+    "US": "6W",
+    "size_id": 78
+  },
+  {
+    "id": 1239591,
+    "asking_price": "1400000.00",
+    "box_condition": "SEMPURNA",
+    "US": "6W",
+    "size_id": 78
+  },
+  {
+    "id": 1278339,
+    "asking_price": "1250000.00",
+    "box_condition": "NO_BOX",
+    "US": "6.5W",
+    "size_id": 79
+  },
+  {
+    "id": 1309307,
+    "asking_price": "1250000.00",
+    "box_condition": "NO_BOX",
+    "US": "6.5W",
+    "size_id": 79
+  },
+  {
+    "id": 1291413,
+    "asking_price": "1300000.00",
+    "box_condition": "SEMPURNA",
+    "US": "6.5W",
+    "size_id": 79
+  },
+  {
+    "id": 1250146,
+    "asking_price": "1400000.00",
+    "box_condition": "SEMPURNA",
+    "US": "6.5W",
+    "size_id": 79
+  }
+]
