@@ -63,11 +63,7 @@ func fetchHeadlinesSync(source string) []string {
 	return mockData[source]
 }
 
-func main() {
-	start := time.Now()
-
-	sources := []string{"SourceA", "SourceB", "SourceC"}
-
+func getAsyncUniqueHeadlines(sources []string) map[string]struct{} {
 	var wg sync.WaitGroup
 	ch := make(chan []string, len(sources))
 
@@ -86,16 +82,32 @@ func main() {
 		}
 	}
 
-	// multiSourceHeadlines := make(map[string][]string)
-	// for _, source := range sources {
-	// 	sourceHeadline := fetchHeadlinesSync(source)
-	// 	multiSourceHeadlines[source] = sourceHeadline
-	// }
+	return uniqueHeadlines
+}
 
-	// uniqueHeadlines := make(map[string]struct{})
-	// for headline := range multiSourceHeadlines {
-	// 	uniqueHeadlines[headline] = struct{}{}
-	// }
+func getSyncUniqueHeadlines(sources []string) map[string]struct{} {
+	multiSourceHeadlines := make(map[string][]string)
+	for _, source := range sources {
+		sourceHeadline := fetchHeadlinesSync(source)
+		multiSourceHeadlines[source] = sourceHeadline
+	}
+
+	uniqueHeadlines := make(map[string]struct{})
+	for _, headlines := range multiSourceHeadlines {
+		for _, headline := range headlines {
+			uniqueHeadlines[headline] = struct{}{}
+		}
+	}
+	return uniqueHeadlines
+}
+
+func main() {
+	start := time.Now()
+
+	sources := []string{"SourceA", "SourceB", "SourceC"}
+
+	// uniqueHeadlines := getAsyncUniqueHeadlines(sources)
+	uniqueHeadlines := getSyncUniqueHeadlines(sources)
 
 	fmt.Println("\nCollected Unique Headlines:")
 	for headline := range uniqueHeadlines {
