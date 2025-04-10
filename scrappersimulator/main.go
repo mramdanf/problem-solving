@@ -7,29 +7,20 @@ import (
 	"time"
 )
 
-// Simulate fetching headlines from a news source
-func fetchHeadlines(source string, wg *sync.WaitGroup, ch chan<- []string) {
+func fetchAsyncHeadlines(source string, wg *sync.WaitGroup, ch chan<- []string) {
 	defer wg.Done()
 
-	// Simulate network latency
 	delay := time.Duration(rand.Intn(1000)+500) * time.Millisecond
 	time.Sleep(delay)
 
 	mockData := map[string][]string{
-		"SourceA": {
-			"Go 1.22 Released",
-			"New AI Tool Takes the Internet by Storm",
-			"Economic Growth Predicted to Slow",
+		"sourceA": {
+			"headline A 1",
+			"headline A 2",
 		},
-		"SourceB": {
-			"Breaking: Go 1.22 Released",
-			"New Study Reveals Climate Trends",
-			"Economic Growth Predicted to Slow",
-		},
-		"SourceC": {
-			"Go 1.22 Released",
-			"Global Markets See a Rise",
-			"Tech Giants Launch New Initiative",
+		"sourceB": {
+			"headline B 1",
+			"headline B 2",
 		},
 	}
 
@@ -37,25 +28,19 @@ func fetchHeadlines(source string, wg *sync.WaitGroup, ch chan<- []string) {
 	ch <- mockData[source]
 }
 
-func fetchHeadlinesSync(source string) []string {
+func fetchSyncHeadlines(source string) []string {
+
 	delay := time.Duration(rand.Intn(1000)+500) * time.Millisecond
 	time.Sleep(delay)
 
 	mockData := map[string][]string{
-		"SourceA": {
-			"Go 1.22 Released",
-			"New AI Tool Takes the Internet by Storm",
-			"Economic Growth Predicted to Slow",
+		"sourceA": {
+			"headline A 1",
+			"headline A 2",
 		},
-		"SourceB": {
-			"Breaking: Go 1.22 Released",
-			"New Study Reveals Climate Trends",
-			"Economic Growth Predicted to Slow",
-		},
-		"SourceC": {
-			"Go 1.22 Released",
-			"Global Markets See a Rise",
-			"Tech Giants Launch New Initiative",
+		"sourceB": {
+			"headline B 1",
+			"headline B 2",
 		},
 	}
 
@@ -63,17 +48,28 @@ func fetchHeadlinesSync(source string) []string {
 	return mockData[source]
 }
 
-func getAsyncUniqueHeadlines(sources []string) map[string]struct{} {
+func main() {
+	sources := []string{"sourceA", "sourceB"}
+	start := time.Now()
+
 	var wg sync.WaitGroup
 	ch := make(chan []string, len(sources))
 
 	for _, source := range sources {
 		wg.Add(1)
-		go fetchHeadlines(source, &wg, ch)
+		go fetchAsyncHeadlines(source, &wg, ch)
 	}
 
 	wg.Wait()
 	close(ch)
+
+	// uniqueHeadlines := make(map[string]struct{})
+	// for _, source := range sources {
+	// 	sourceHeadline := fetchSyncHeadlines(source)
+	// 	for _, headline := range sourceHeadline {
+	// 		uniqueHeadlines[headline] = struct{}{}
+	// 	}
+	// }
 
 	uniqueHeadlines := make(map[string]struct{})
 	for headlines := range ch {
@@ -82,38 +78,11 @@ func getAsyncUniqueHeadlines(sources []string) map[string]struct{} {
 		}
 	}
 
-	return uniqueHeadlines
-}
-
-func getSyncUniqueHeadlines(sources []string) map[string]struct{} {
-	multiSourceHeadlines := make(map[string][]string)
-	for _, source := range sources {
-		sourceHeadline := fetchHeadlinesSync(source)
-		multiSourceHeadlines[source] = sourceHeadline
-	}
-
-	uniqueHeadlines := make(map[string]struct{})
-	for _, headlines := range multiSourceHeadlines {
-		for _, headline := range headlines {
-			uniqueHeadlines[headline] = struct{}{}
-		}
-	}
-	return uniqueHeadlines
-}
-
-func main() {
-	start := time.Now()
-
-	sources := []string{"SourceA", "SourceB", "SourceC"}
-
-	// uniqueHeadlines := getAsyncUniqueHeadlines(sources)
-	uniqueHeadlines := getSyncUniqueHeadlines(sources)
-
-	fmt.Println("\nCollected Unique Headlines:")
+	fmt.Printf("\nCollected unique healines:\n")
 	for headline := range uniqueHeadlines {
 		fmt.Println(" -", headline)
 	}
 
 	duration := time.Since(start)
-	fmt.Printf("\nTotal Time Taken: %v\n", duration)
+	fmt.Printf("\nTotal time take: %v", duration)
 }
