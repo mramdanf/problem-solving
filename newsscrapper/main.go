@@ -8,7 +8,7 @@ import (
 )
 
 // Simulate fetching headlines from a news source
-func fetchHeadlines(source string, wg *sync.WaitGroup, ch chan<- []string) {
+func fetchHeadlines(source string, wg *sync.WaitGroup, ch chan<- string) {
 	defer wg.Done()
 
 	// Simulate network latency
@@ -34,7 +34,9 @@ func fetchHeadlines(source string, wg *sync.WaitGroup, ch chan<- []string) {
 	}
 
 	fmt.Printf("Fetched from %s\n", source)
-	ch <- mockData[source]
+	for _, headline := range mockData[source] {
+		ch <- headline
+	}
 }
 
 func main() {
@@ -42,7 +44,7 @@ func main() {
 
 	sources := []string{"SourceA", "SourceB", "SourceC"}
 	var wg sync.WaitGroup
-	ch := make(chan []string, len(sources))
+	ch := make(chan string)
 
 	// Start concurrent fetching
 	for _, source := range sources {
@@ -50,16 +52,17 @@ func main() {
 		go fetchHeadlines(source, &wg, ch)
 	}
 
-	// Wait for all goroutines to finish
-	wg.Wait()
-	close(ch)
+	// Close the channel once all producers are done, so consumption
+	// below can start right away instead of waiting first
+	go func() {
+		wg.Wait()
+		close(ch)
+	}()
 
-	// Combine and deduplicate headlines
+	// Deduplicate headlines as they arrive
 	uniqueHeadlines := make(map[string]struct{})
-	for headlines := range ch {
-		for _, headline := range headlines {
-			uniqueHeadlines[headline] = struct{}{}
-		}
+	for headline := range ch {
+		uniqueHeadlines[headline] = struct{}{}
 	}
 
 	fmt.Println("\nCollected Unique Headlines:")
